@@ -214,14 +214,14 @@ function getBannedNote(concept) {
 (function initKeys(){
   try {
     ['anthropic','groq','gemini'].forEach(k=>{
-      const v=localStorage.getItem('ce_'+k);
+      const v=localStorage.getItem('key_'+k);
       if(v) document.getElementById('key-'+k).value=v;
     });
   }catch(_){}
 })();
 ['anthropic','groq','gemini'].forEach(k=>{
   document.getElementById('key-'+k).addEventListener('input',e=>{
-    try{localStorage.setItem('ce_'+k,e.target.value)}catch(_){}
+    try{localStorage.setItem('key_'+k,e.target.value)}catch(_){}
   });
 });
 

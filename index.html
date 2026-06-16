@@ -26,7 +26,7 @@ header::after{content:'';position:absolute;inset:0;pointer-events:none;backgroun
 .eyebrow{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--amber);opacity:0.7;margin-bottom:14px;}
 h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,10vw,5.5rem);letter-spacing:0.04em;line-height:0.9;color:var(--text);margin-bottom:12px;}
 h1 span{color:var(--amber)}
-.sub{color:var(--text2);font-size:0.85rem;font-weight:300;max-width:420px}
+.sub{color:var(--text2);font-size:0.85rem;font-weight:300;max-width:440px}
 main{max-width:780px;margin:0 auto;padding:32px 20px 100px}
 .key-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px}
 @media(max-width:560px){.key-row{grid-template-columns:1fr}}
@@ -54,6 +54,8 @@ input:focus,textarea:focus{border-color:var(--amber)}
 .output-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px;}
 .output-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.06em;color:var(--amber)}
 .output-model{font-family:'DM Mono',monospace;font-size:0.58rem;color:var(--text3);letter-spacing:0.1em}
+.studio-banner{display:flex;align-items:center;gap:10px;padding:11px 16px;background:rgba(95,186,138,0.06);border:1px solid var(--green-line);border-radius:8px;margin-bottom:16px;}
+.studio-banner span{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;color:var(--green);line-height:1.5}
 .invented-block{background:var(--surface2);border:1px solid var(--amber-line);border-radius:10px;margin-bottom:16px;overflow:hidden;}
 .invented-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);background:rgba(212,150,58,0.04);flex-wrap:wrap;gap:8px;}
 .invented-label{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--amber);}
@@ -110,7 +112,7 @@ footer{text-align:center;padding:20px;font-family:'DM Mono',monospace;font-size:
 <header>
   <div class="eyebrow">Cryptid Static · Songwriting Tools</div>
   <h1>Concept<br><span>Expander</span></h1>
-  <p class="sub">Drop a thin concept. Get a human-feeling prompt ready for the Lyrics Studio.</p>
+  <p class="sub">Drop a thin concept. Get a structured brief that pastes straight into the Lyrics Studio — no re-analysis needed.</p>
 </header>
 
 <main>
@@ -144,8 +146,11 @@ footer{text-align:center;padding:20px;font-family:'DM Mono',monospace;font-size:
 
   <div class="output" id="output">
     <div class="output-header">
-      <div class="output-title">Expanded Prompt</div>
+      <div class="output-title">Structured Brief</div>
       <div class="output-model" id="model-tag"></div>
+    </div>
+    <div class="studio-banner">
+      <span>✓ Lyrics Studio format — paste into "Your Idea" and it skips straight to writing</span>
     </div>
     <div class="invented-block">
       <div class="invented-header">
@@ -157,19 +162,19 @@ footer{text-align:center;padding:20px;font-family:'DM Mono',monospace;font-size:
       <div class="invented-edit-row" id="invented-edit-row">
         <div class="invented-edit-label">Your real detail</div>
         <textarea id="real-detail" placeholder="Write your real version here — a specific object, moment, place, or image…"></textarea>
-        <button class="btn-apply" id="apply-detail-btn">Apply to prompt →</button>
+        <button class="btn-apply" id="apply-detail-btn">Apply to brief →</button>
       </div>
     </div>
     <div class="prompt-block">
       <div class="prompt-header">
-        <span class="prompt-label">✦ Lyrics Studio Prompt</span>
+        <span class="prompt-label">✦ Studio Brief</span>
         <span style="font-family:'DM Mono',monospace;font-size:0.58rem;color:var(--text3)">paste this into the generator</span>
       </div>
       <div class="prompt-body" id="prompt-display"></div>
       <textarea id="prompt-edit" spellcheck="false"></textarea>
       <div class="action-row">
-        <button class="btn-action btn-copy" id="copy-btn">Copy Prompt</button>
-        <button class="btn-action btn-edit" id="edit-btn">Edit Prompt</button>
+        <button class="btn-action btn-copy" id="copy-btn">Copy Brief</button>
+        <button class="btn-action btn-edit" id="edit-btn">Edit Brief</button>
         <button class="btn-action btn-regen" id="regen-btn">↻ Re-expand</button>
         <button class="btn-action" id="swap-btn" style="color:var(--amber);border-color:var(--amber-line);background:transparent">Swap a Detail</button>
       </div>
@@ -179,14 +184,14 @@ footer{text-align:center;padding:20px;font-family:'DM Mono',monospace;font-size:
   <!-- History -->
   <div class="history-section" id="history-section" style="display:none;">
     <div class="history-header">
-      <div class="history-title">Saved Prompts</div>
+      <div class="history-title">Saved Briefs</div>
       <button class="history-clear" id="history-clear-btn">Clear all</button>
     </div>
     <div class="history-list" id="history-list"></div>
   </div>
 
 </main>
-<footer>Concept Expander · Cryptid Static Tools · Prompts saved to this browser</footer>
+<footer>Concept Expander · Cryptid Static Tools · Briefs saved to this browser</footer>
 
 <script>
 // ── State ─────────────────────────────────────────────────────────────────────
@@ -266,7 +271,7 @@ function loadFromHistory(entry) {
   document.getElementById('prompt-display').style.display='block';
   document.getElementById('prompt-edit').style.display='none';
   editMode=false;
-  document.getElementById('edit-btn').textContent='Edit Prompt';
+  document.getElementById('edit-btn').textContent='Edit Brief';
   document.getElementById('invented-list').innerHTML='<div style="padding:0 4px;font-family:DM Mono,monospace;font-size:0.7rem;color:var(--text3);font-style:italic;">Loaded from history — invented details not available</div>';
   document.getElementById('output').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
@@ -327,60 +332,64 @@ async function callAPI(prompt, signal){
 }
 
 // ── Prompt builder ────────────────────────────────────────────────────────────
+// NOTE: The BRIEF section below outputs the EXACT schema the Lyrics Studio's
+// buildStructurePrompt() produces, so the Studio detects it as pre-structured
+// and skips its own Step-1 analysis. Section headers must stay verbatim:
+//   CENTRAL IMAGE OR METAPHOR / MOVEMENTS / KEY IMAGES /
+//   TURNING POINT / CHORUS CANDIDATE / EMOTIONAL DESTINATION
 function buildPrompt(concept){
   const bannedNote = getBannedNote(concept);
-  return `You are a creative writing director for a world-class songwriter. Your job is to take a thin, concept-level song idea and expand it into a rich, specific, human-feeling prompt that a lyric generator can actually use.
+  return `You are a creative writing director for a world-class songwriter. Take a thin, concept-level song idea and expand it into a structured creative brief that a lyric generator can use directly.
 
 The songwriter gave you this concept:
 ---
 ${concept}
 ---
 ${bannedNote}
-Your job is to:
-1. Keep everything true to the concept's emotional core
+Your job:
+1. Keep everything true to the concept's emotional core.
 2. Invent specific physical details that make the concept feel lived-in — objects, behavioral moments, sensory details. These must be native to the world this concept actually lives in — not generic late-night imagery.
-3. Clearly flag which details you invented so the songwriter can swap them for real ones
-4. Output a complete Lyrics Studio prompt in the exact format below
+3. Clearly flag which details you invented so the songwriter can swap them for real ones.
+4. Output a complete structured brief in the EXACT format below.
 
 RULES FOR INVENTED DETAILS:
-- Each invented detail must be a specific physical thing: an object, a behavioral moment, a time, a place, a sound, a texture
-- Never invent emotional abstractions — only physical anchors
-- 5-7 invented details total
-- Make them feel real and specific, native to THIS concept's world — not archetypal dark-song imagery
+- Each invented detail must be a specific physical thing: an object, a behavioral moment, a time, a place, a sound, a texture.
+- Never invent emotional abstractions — only physical anchors.
+- 5-7 invented details total.
+- Make them feel real and specific, native to THIS concept's world — not archetypal dark-song imagery.
 
-OUTPUT FORMAT — respond with ONLY this, no preamble:
+OUTPUT FORMAT — respond with ONLY this, no preamble. Use these exact section headers, in this exact order:
 
 INVENTED_DETAILS:
 [List each invented detail on its own line, starting with • ]
 
-PROMPT:
+BRIEF:
 CENTRAL IMAGE OR METAPHOR:
-[One vivid physical image at the heart of this concept. One sentence.]
+[The single most vivid or powerful physical image at the heart of this concept. One sentence. If the concept is a metaphor, name it explicitly here.]
 
-SEED PHRASES:
-[4-6 verbatim phrases that could live as actual lyric lines. Bold, specific, singable.]
-
-NARRATIVE SPINE:
-VERSE 1 — SITUATION: [Opening state. One concrete physical beat. Before anything changes.]
-VERSE 2 — SHIFT: [What deepens or complicates. Different moment, different image.]
-PRE-CHORUS — TENSION: [What makes the chorus unavoidable.]
-CHORUS — EMOTIONAL TRUTH: [The recurring core. One physical image. What the whole song is really saying.]
-BRIDGE — TURNING POINT: [The moment something cracks or shifts. Tonally distinct. The biggest creative risk.]
-OUTRO — LANDING: [One image. Not resolution. Where the listener is left.]
+MOVEMENTS:
+[The stages this song moves through — beginning, escalation, turning point, resolution or landing. List each as a concrete physical beat, one per line. Each beat must be a moment with an image, not a theme.]
 
 KEY IMAGES:
-[10 specific physical or sensory details that belong in this song. No abstract concepts.]
+[8-10 specific physical or sensory details that belong in this song — objects, places, sounds, actions, textures. Concrete only. No abstract concepts.]
+
+TURNING POINT:
+[The single moment where something shifts — a decision, a revelation, a collapse, a surrender. One sentence. A physical moment, not a feeling.]
+
+CHORUS CANDIDATE:
+[The most emotionally loaded image or moment — a concrete scene or image, not an abstract theme. One or two sentences.]
 
 EMOTIONAL DESTINATION:
-[One sentence. What the listener feels at the end — inferred from the arc, not stated as a theme.]`;
+[What the listener feels at the end. One sentence. Inferred from the arc — not stated as a theme on top of it.]`;
 }
 
 // ── Parse ─────────────────────────────────────────────────────────────────────
 function parseOutput(raw){
-  const inventedMatch=raw.match(/INVENTED_DETAILS:([\s\S]*?)(?=PROMPT:)/i);
-  const promptMatch=raw.match(/PROMPT:([\s\S]*)/i);
+  // Accept either "BRIEF:" (new) or "PROMPT:" (legacy) as the delimiter
+  const inventedMatch=raw.match(/INVENTED_DETAILS:([\s\S]*?)(?=BRIEF:|PROMPT:)/i);
+  const briefMatch=raw.match(/(?:BRIEF|PROMPT):([\s\S]*)/i);
   const inventedRaw=inventedMatch?inventedMatch[1].trim():'';
-  const promptRaw=promptMatch?promptMatch[1].trim():raw;
+  const promptRaw=briefMatch?briefMatch[1].trim():raw;
   const inventedItems=inventedRaw.split('\n').map(l=>l.replace(/^[•\-\*]\s*/,'').trim()).filter(l=>l.length>4);
   return{inventedItems,promptText:promptRaw};
 }
@@ -401,7 +410,7 @@ function renderOutput(inventedItems, promptText){
   $('prompt-display').style.display='block';
   $('prompt-edit').style.display='none';
   editMode=false;
-  $('edit-btn').textContent='Edit Prompt';
+  $('edit-btn').textContent='Edit Brief';
   $('output').classList.add('active');
   $('output').scrollIntoView({behavior:'smooth',block:'start'});
   saveToHistory(document.getElementById('concept').value.trim(), promptText);
@@ -439,12 +448,12 @@ $('copy-btn').addEventListener('click',()=>{
   const btn=$('copy-btn');
   navigator.clipboard.writeText(text).then(()=>{
     btn.textContent='Copied!';btn.classList.add('copied');
-    setTimeout(()=>{btn.textContent='Copy Prompt';btn.classList.remove('copied')},2000);
+    setTimeout(()=>{btn.textContent='Copy Brief';btn.classList.remove('copied')},2000);
   }).catch(()=>{
     const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0;top:0;left:0';
     document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');document.body.removeChild(ta);
     btn.textContent='Copied!';btn.classList.add('copied');
-    setTimeout(()=>{btn.textContent='Copy Prompt';btn.classList.remove('copied')},2000);
+    setTimeout(()=>{btn.textContent='Copy Brief';btn.classList.remove('copied')},2000);
   });
 });
 
@@ -453,7 +462,7 @@ $('edit-btn').addEventListener('click',()=>{
   editMode=!editMode;
   $('prompt-display').style.display=editMode?'none':'block';
   $('prompt-edit').style.display=editMode?'block':'none';
-  $('edit-btn').textContent=editMode?'Done Editing':'Edit Prompt';
+  $('edit-btn').textContent=editMode?'Done Editing':'Edit Brief';
   if(editMode)$('prompt-edit').focus();
   else{currentPromptText=$('prompt-edit').value;$('prompt-display').textContent=currentPromptText;}
 });
@@ -476,17 +485,17 @@ $('apply-detail-btn').addEventListener('click',async()=>{
     if(controller){controller.abort()}
     controller=new AbortController();
     const bannedNote = getBannedNote(concept);
-    const swapPrompt=`You are editing a Lyrics Studio prompt. The songwriter wants to replace one of the AI-invented details with something real from their life.
+    const swapPrompt=`You are editing a structured song brief. The songwriter wants to replace one of the AI-invented details with something real from their life.
 
-CURRENT PROMPT:
+CURRENT BRIEF:
 ${currentPrompt}
 
 REAL DETAIL FROM SONGWRITER:
 "${realDetail}"
 ${bannedNote}
-Weave this real detail naturally into the prompt. It should replace or enrich the closest matching invented detail. Update the CENTRAL IMAGE, SEED PHRASES, KEY IMAGES, and NARRATIVE SPINE as needed to make this real detail feel central rather than bolted on. Keep everything else intact.
+Weave this real detail naturally into the brief. It should replace or enrich the closest matching invented detail. Update CENTRAL IMAGE OR METAPHOR, KEY IMAGES, MOVEMENTS, and CHORUS CANDIDATE as needed to make this real detail feel central rather than bolted on. Keep everything else intact.
 
-Output ONLY the updated prompt in the same format. No preamble.`;
+Output ONLY the updated brief, using these exact section headers in this order: CENTRAL IMAGE OR METAPHOR, MOVEMENTS, KEY IMAGES, TURNING POINT, CHORUS CANDIDATE, EMOTIONAL DESTINATION. No preamble.`;
     const raw=await callAPI(swapPrompt,controller.signal);
     const list=$('invented-list');
     const owned=document.createElement('div');
@@ -503,7 +512,7 @@ Output ONLY the updated prompt in the same format. No preamble.`;
     if(e.name!=='AbortError')showError('Failed to apply detail: '+e.message);
   }finally{
     controller=null;setStatus('');
-    $('apply-detail-btn').disabled=false;$('apply-detail-btn').textContent='Apply to prompt →';
+    $('apply-detail-btn').disabled=false;$('apply-detail-btn').textContent='Apply to brief →';
   }
 });
 
